@@ -2,6 +2,8 @@
 //
 
 #include <iostream>
+#include <cstdlib.>
+#include <ctime>
 using namespace std;
 void swap() {
 	int a = 20, b = 10;
@@ -11,6 +13,24 @@ void swap() {
 	b = x;
 	cout << a << " " << b;
 }
+
+void zad4() {
+	int x;
+	cout << "Podaj wielkosc tablicy " << endl;
+	cin >> x;
+    int* tab = new int[x];
+	int* w1 = &x;
+
+	int sr = 0;
+	for (int i = 0; i < x; i++) {
+		tab[i] = rand() % 25 + 1;
+		sr += tab[i];
+	}
+	int* w2 = &tab[x];
+	cout << "srednia arytmetyczna wynosi: " << sr / x << endl;
+	}
+
+
 int main()
 { //zad1
 	/*
@@ -85,12 +105,30 @@ int main()
 		
 		
 	}
-	*/
+	
+	//zad3
 	int x;
 	cout << "Podaj wielkosc tablicy " << endl;
 	cin >> x;
+	float* tab = new float[x];
+	for (int i = 0; i < x; i++) {
+		tab[i] = i;
+		cout << tab[i] << endl;
 
+	}
 
+	float* wsk = &tab[x - 1];
+	while (1) {
+		cout << "Wartosc wskaznika: " << *wsk << endl;
+		wsk--;
+		if (*wsk == tab[0]) {
+			break;
+		}
+	}
+	*/
+	//zad4
+	srand(time(NULL));
+	zad4();
 }
 
 // Uruchomienie programu: Ctrl + F5 lub menu Debugowanie > Uruchom bez debugowania
