@@ -29,7 +29,50 @@ void zad4() {
 	int* w2 = &tab[x];
 	cout << "srednia arytmetyczna wynosi: " << sr / x << endl;
 	}
+void zad5() {
+	int x;
+	cout << "Podaj ile elementow maja miec tablice";
+	cin >> x;
+	int* tab1 = new int[x];
+	int* tab2 = new int[x];
+	cout << "tablica pierwsza: " << endl;
+	for (int i = 0; i < x; i++) {
+		tab1[i] = rand() % 35 + 1;
+		cout << tab1[i] << endl;
+	}
+	cout << "Tablica druga: " << endl;
+	for (int i = 0; i < x; i++) {
+		tab2[i] = rand() % 35 + 1;
+		cout << tab2[i] << endl;
+	}
+	for (int i = 0; i < x; i++) {
+		int suma = 0;
+		 suma = tab1[i] + tab2[i];
+		 cout << "suma tablic 1 i 2 o indeksie " << i + 1 << " wynosi " << suma << endl;
+		 int iloczyn = 0;
+		 iloczyn = tab1[i] * tab2[i];
+		 cout << "Iloczyn tatblic 1 i 2 o indeksie " << i + 1 << " wynosi " << iloczyn << endl;
 
+	}
+	int najm = 100, najw = 0;
+	for (int i = 0; i < x; i++) {
+		if (najm > tab1[i]) {
+			najm = tab1[i];
+		}
+		if (najm > tab2[i]) {
+			najm = tab2[i];
+		}
+		if (najw < tab2[i]) {
+			najw = tab2[i];
+		}
+		if (najw < tab1[i]) {
+			najw = tab1[i];
+		}
+	}
+	cout << "Roznica miedzy najmniejszym elementem ktory wynosi " << najm << " a najwiekszym ktory wynosi: " << najw << " wynosi " << najw - najm << endl;
+	delete[] tab1;
+	delete[] tab2;
+ }
 
 int main()
 { //zad1
@@ -128,7 +171,75 @@ int main()
 	*/
 	//zad4
 	srand(time(NULL));
-	zad4();
+	//zad4();
+	//zad5();
+	/*int x;
+	cout << "Podaj z ilu elementow maja sie skladac tablice dwuwymiarowe kwadratowe " << endl;
+	cin >> x;
+	int** tab1 = new int* [x];
+	for (int i = 0; i < x; i++) {
+		int* tmp = new int[x];
+		tab1[i] = tmp;
+	}
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < x; j++) {
+			tab1[i][j] = i + j;
+			cout << tab1[i][j] << " ";
+		}
+		cout << endl;
+	}
+	int** tab2 = new int* [x];
+	for (int i = 0; i < x; i++) {
+		int* tmt = new int[x];
+		tab2[i] = tmt;
+	}
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < x; j++) {
+			tab2[i][j] = i - j;
+			cout << tab2[i][j] << " ";
+		}
+		cout << endl;
+	}
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < x; j++) {
+			cout << "suma tablic o indeksach " << i + 1 << " " << j + 1 << " wynosi " << tab1[i][j] + tab2[i][j] << endl;
+		}
+	} */
+	int x;
+	cout << "Podaj wymiary tablicy kwadratowej: ";
+	cin >> x;
+	int** tab1 = new int* [x];
+	for (int i = 0; i < x; i++) {
+		int* ws1 = new int[x];
+		tab1[i] = ws1;
+	}
+	int** tab2 = new int* [x];
+	for (int i = 0; i < x; i++) {
+		int* ws2 = new int[x];
+		tab2[i] = ws2;
+	}
+
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < x; j++) {
+			tab1[i][j] = (2 * i) + j;
+			cout << tab1[i][j] << " ";
+		}
+		cout << endl;
+	}
+
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < x; j++) {
+			tab2[i][j] = i + (2 * j);
+			cout << tab2[i][j] << " ";
+		}
+		cout << endl;
+	}
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < x; j++) {
+			cout << "Iloczyn tablic 1 i 2 o indeksie: " << i + 1 << " " << j + 1 << " wynosi " << tab1[i][j] * tab2[i][j] << endl;
+		}
+
+	}
 }
 
 // Uruchomienie programu: Ctrl + F5 lub menu Debugowanie > Uruchom bez debugowania
