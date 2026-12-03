@@ -73,6 +73,187 @@ void zad5() {
 	delete[] tab1;
 	delete[] tab2;
  }
+void zadanie9statystki(int* max, int* min, double* sredniawazona, int tab1[2][2][2]) {
+	
+
+	double srednia = 0;
+	int x = 0;
+	for (int i = 0; i < 2; i++) {
+		for (int j = 0; j < 2; j++) {
+			for (int k = 0; k < 2; k++) {
+				srednia += tab1[i][j][k];
+				x++;
+			}
+
+		}
+
+	}
+	 *min = tab1[0][0][0];
+	 *max = 0;
+	for (int i = 0; i < 2; i++) {
+		for (int j = 0; j < 2; j++) {
+			for (int k = 0; k < 2; k++) {
+				if (*min > tab1[i][j][k]) {
+					*min = tab1[i][j][k];
+				}
+				if (*max < tab1[i][j][k]) {
+					*max = tab1[i][j][k];
+				}
+			}
+
+		}
+
+	}
+	*sredniawazona = srednia / x;
+
+	
+}
+void zadanie9() {
+	int tab1[2][2][2];
+	cout << "Podaj wartosci tablicy trojwymiarowej: " << endl;
+	for (int i = 0; i < 2; i++) {
+		for (int j = 0; j < 2; j++) {
+			for (int k = 0; k < 2; k++) {
+				cin >> tab1[i][j][k];
+
+			}
+			
+		}
+
+		
+	}
+	for (int i = 0; i < 2; i++) {
+		for (int j = 0; j < 2; j++) {
+			for (int k = 0; k < 2; k++) {
+				
+				cout << tab1[i][j][k] << " ";
+			}
+			cout << " ";
+		}
+		cout << endl;
+	}
+	double sredniawazona;
+	int max, min;
+	zadanie9statystki(&max, &min, &sredniawazona, tab1);
+
+	cout << "Srednia wazona wszystkich elementow tablicy wynosi: " << sredniawazona << endl;
+	cout << "Najmniejszy element tablicy wynosi: " << min << endl;
+	cout << "Najwiekszy element tablicy wynosi: " << max << endl;
+}
+void zadanie10statystyki(int*** tab, int* min, int* max, double* srednia, int x, int y, int z) {
+	*max = 0;
+	*min = tab[0][0][0];
+	cout << "Podaj wartosci tablicy trojwymiarowej: " << endl;
+	int suma = 0, l = 0;
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < y; j++) {
+			for (int k = 0; k < z; k++) {
+				suma += tab[i][j][k];
+				l++;
+				if (*min > tab[i][j][k]) {
+					*min = tab[i][j][k];
+				}
+				if (*max < tab[i][j][k]) {
+					*max = tab[i][j][k];
+				}
+			}
+
+		}
+
+
+	}
+	*srednia = suma / l;
+}
+void zad10() {
+	int x, y, z;
+	cout << "Podaj wymiary tablicy trojwymiarowej " << endl;
+	cin >> x >> y >> z;
+
+	int*** tab = new int** [x];
+	for (int i = 0; i < x; i++) {
+		int** ws1 = new int* [y];
+		tab[i] = ws1;
+		for (int j = 0; j < y; j++) {
+			int* ws2 = new int[z];
+			tab[i][j] = ws2;
+		}
+	}
+	cout << "Podaj wartosci tablicy trojwymiarowej: " << endl;
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < y; j++) {
+			for (int k = 0; k < z; k++) {
+				cin >> tab[i][j][k];
+
+			}
+
+		}
+
+
+	}
+	int min, max;
+	double srednia;
+	zadanie10statystyki(tab,&min, &max, &srednia, x, y, z);
+	cout << "Srednia wazona wszystkich elementow tablicy wynosi: " << srednia << endl;
+	cout << "Najmniejszy element tablicy wynosi: " << min << endl;
+	cout << "Najwiekszy element tablicy wynosi: " << max << endl;
+}
+void zadanie11statystyki(int*** tab, int* min, int* max, double* srednia, int x, int y, int z) {
+	*max = 0;
+	*min = tab[0][0][0];
+	cout << "Podaj wartosci tablicy trojwymiarowej: " << endl;
+	int suma = 0, l = 0;
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < y; j++) {
+			for (int k = 0; k < z; k++) {
+				suma += tab[i][j][k];
+				l++;
+				if (*min > tab[i][j][k]) {
+					*min = tab[i][j][k];
+				}
+				if (*max < tab[i][j][k]) {
+					*max = tab[i][j][k];
+				}
+			}
+
+		}
+
+
+	}
+	*srednia = suma / l;
+}
+void zadanie11() {
+	int x, y, z;
+	cout << "Podaj wymiary tablicy trojwymiarowej " << endl;
+	cin >> x >> y >> z;
+
+	int*** tab = new int** [x];
+	for (int i = 0; i < x; i++) {
+		int** ws1 = new int* [y];
+		tab[i] = ws1;
+		for (int j = 0; j < y; j++) {
+			int* ws2 = new int[z];
+			tab[i][j] = ws2;
+		}
+	}
+	
+	for (int i = 0; i < x; i++) {
+		
+		for (int j = 0; j < y; j++) {
+			for (int k = 0; k < z; k++) {
+				tab[i][j][k] = rand() % 217 - 2;
+				cout << tab[i][j][k] << " ";
+			}
+			cout << " ";
+		}
+		cout << endl;
+	}
+	int min, max;
+	double srednia;
+	zadanie11statystyki(tab, &min, &max, &srednia, x, y, z);
+	cout << "Srednia wazona wszystkich elementow tablicy wynosi: " << srednia << endl;
+	cout << "Najmniejszy element tablicy wynosi: " << min << endl;
+	cout << "Najwiekszy element tablicy wynosi: " << max << endl;
+}
 
 int main()
 { //zad1
@@ -173,6 +354,7 @@ int main()
 	srand(time(NULL));
 	//zad4();
 	//zad5();
+	//zad6
 	/*int x;
 	cout << "Podaj z ilu elementow maja sie skladac tablice dwuwymiarowe kwadratowe " << endl;
 	cin >> x;
@@ -205,7 +387,8 @@ int main()
 			cout << "suma tablic o indeksach " << i + 1 << " " << j + 1 << " wynosi " << tab1[i][j] + tab2[i][j] << endl;
 		}
 	} */
-	int x;
+	//zad7
+	/*int x;
 	cout << "Podaj wymiary tablicy kwadratowej: ";
 	cin >> x;
 	int** tab1 = new int* [x];
@@ -239,7 +422,56 @@ int main()
 			cout << "Iloczyn tablic 1 i 2 o indeksie: " << i + 1 << " " << j + 1 << " wynosi " << tab1[i][j] * tab2[i][j] << endl;
 		}
 
+	} 
+	int x, y;
+	cout << "Podaj ile rzedow ma miec tablica " << endl;
+	cin >> x;
+	int** tab1 = new int* [x];
+	cout << "Podaj ile ma miec kolumn" << endl;
+	cin >> y;
+	for (int i = 0; i < x; i++) {
+		int* ws1 = new int[y];
+		tab1[i] = ws1;
 	}
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < y; j++) {
+			cout << "Podaj wartosc elementu tablicy o indeksie " << i + 1 << " "<<j + 1 << endl;
+			cin >> tab1[i][j];
+		}
+	}
+	int** tab2 = new int* [y];
+	for (int i = 0; i < y; i++) {
+		int* ws2 = new int[x]; 
+		tab2[i] = ws2;
+	}
+
+	for (int i = 0; i < y; i++) {
+		for (int j = 0; j < x;j++) {
+			tab2[i][j] = tab1[j][i];
+		}
+	}
+	cout << "Tablica 1: " << endl;
+	for (int i = 0; i < x; i++) {
+		for (int j = 0; j < y; j++) {
+			cout << tab1[i][j] << " ";
+		}
+		cout << endl;
+	}
+	cout << "Tablica transponowana: " << endl;
+	for (int i = 0; i < y; i++) {
+		for (int j = 0; j < x; j++) {
+			cout << tab2[i][j] << " ";
+		}
+		cout << endl;
+	}
+	*/
+//zadanie9();
+//zad10();
+
+zadanie11();
+
+
+
 }
 
 // Uruchomienie programu: Ctrl + F5 lub menu Debugowanie > Uruchom bez debugowania
